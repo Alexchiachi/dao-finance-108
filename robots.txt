@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://alexchiachi.github.io/dao-finance-108/sitemap.xml
+Sitemap: https://finance.daoissimple.com/sitemap.xml
