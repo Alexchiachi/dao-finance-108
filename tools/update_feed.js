@@ -25,8 +25,8 @@ unlockedArticles.forEach(art => {
   rssItems += `
     <item>
       <title><![CDATA[第 ${String(art.id).padStart(3, '0')} 講｜${art.title}]]></title>
-      <link>https://alexchiachi.github.io/dao-finance-108/a/${String(art.id).padStart(3, '0')}/</link>
-      <guid>https://alexchiachi.github.io/dao-finance-108/#article-${art.id}</guid>
+      <link>https://finance.daoissimple.com/a/${String(art.id).padStart(3, '0')}/</link>
+      <guid isPermaLink="false">https://alexchiachi.github.io/dao-finance-108/#article-${art.id}</guid>
       <pubDate>${pubDate}</pubDate>
       <description><![CDATA[${art.volName} · 台灣南投與中國雲南雙基地風土 · 大道至簡金融一百零八講]]></description>
     </item>`;
@@ -36,7 +36,7 @@ const rssContent = `<?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0">
   <channel>
     <title>大道至簡・金融一百零八講</title>
-    <link>https://alexchiachi.github.io/dao-finance-108/</link>
+    <link>https://finance.daoissimple.com/</link>
     <description>當金融遇見老莊、AI與雙基地風土。前基金經理人的破妄與善活錄。</description>
     <language>zh-TW</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
@@ -51,7 +51,7 @@ console.log('✅ 已更新 feed.xml');
 // 生成 sitemap.xml
 let urlEntries = `
   <url>
-    <loc>https://alexchiachi.github.io/dao-finance-108/</loc>
+    <loc>https://finance.daoissimple.com/</loc>
     <lastmod>${today}</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
@@ -60,7 +60,7 @@ let urlEntries = `
 unlockedArticles.forEach(art => {
   urlEntries += `
   <url>
-    <loc>https://alexchiachi.github.io/dao-finance-108/a/${String(art.id).padStart(3, '0')}/</loc>
+    <loc>https://finance.daoissimple.com/a/${String(art.id).padStart(3, '0')}/</loc>
     <lastmod>${art.releaseDate}</lastmod>
     <changefreq>never</changefreq>
     <priority>0.8</priority>

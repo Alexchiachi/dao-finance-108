@@ -15,8 +15,8 @@ const R = require('../assets/render.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, '_site');
-const SITE_URL = 'https://alexchiachi.github.io/dao-finance-108/';
-const SITE_PATH = new URL(SITE_URL).pathname;           // /dao-finance-108/
+const SITE_URL = 'https://finance.daoissimple.com/';
+const SITE_PATH = new URL(SITE_URL).pathname;           // /
 const SITE_TITLE = '大道至簡・金融一百零八講';
 const pad3 = n => String(n).padStart(3, '0');
 

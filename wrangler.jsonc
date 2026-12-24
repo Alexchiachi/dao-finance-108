@@ -1,0 +1,17 @@
+{
+  // 金融一百零八講：https://finance.daoissimple.com/（只有靜態檔案，沒有 Worker 程式）
+  // 只發布 _site/，裡面只有已解鎖的講次。部署：.github/workflows/daily-publish.yml
+  "name": "dao-finance-108",
+  "compatibility_date": "2026-09-01",
+  "assets": {
+    "directory": "./_site",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // 第一次部署時自動建立 DNS 紀錄與 HTTPS 憑證（daoissimple.com 在同一個帳號）
+  "routes": [
+    { "pattern": "finance.daoissimple.com", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "observability": { "enabled": true }
+}

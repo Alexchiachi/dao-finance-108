@@ -66,7 +66,7 @@ def handle_style(title: str, body: str):
 
     if updated_colors:
         INDEX_HTML.write_text(html_text, encoding="utf-8")
-        msg = f"🎨 **美感樣式已全自動更新上線！**\n\n已更新之配色標籤：\n" + "\n".join(updated_colors) + "\n\n🌐 [點此查看最新網頁效果](https://alexchiachi.github.io/dao-finance-108/)\n*(CDN 快取將在 1~2 分鐘內自動刷新)*"
+        msg = f"🎨 **美感樣式已全自動更新上線！**\n\n已更新之配色標籤：\n" + "\n".join(updated_colors) + "\n\n🌐 [點此查看最新網頁效果](https://finance.daoissimple.com/)\n*(CDN 快取將在 1~2 分鐘內自動刷新)*"
         set_github_output("action_summary", "美感樣式更新: " + ", ".join([c.split('**')[1] for c in updated_colors]))
     else:
         msg = "⚠️ 未在 Issue 內文中找到明確的色碼指令（例如：`背景色: #FAF6EF` 或 `seal: #A8543A`）。"
@@ -220,7 +220,7 @@ def handle_article(title: str, body: str):
 - **篇名**：{clean_title}
 - **金句**：「{quote}」
 
-🌐 **線上閱讀網址**：https://alexchiachi.github.io/dao-finance-108/
+🌐 **線上閱讀網址**：https://finance.daoissimple.com/
 *(GitHub Actions 將在 60 秒內全自動部署完畢)*"""
 
     RESPONSE_FILE.write_text(msg, encoding="utf-8")

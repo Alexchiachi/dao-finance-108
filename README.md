@@ -46,7 +46,7 @@
    - 即使作者電腦關閉三個月，訪客每天造訪網頁皆會自動解鎖當日新篇章。
 2. **GitHub Actions 雲端工作流（Cloud Cron Automation）**：
    - 每日 16:00 UTC（台北/北京時間 00:00），GitHub 雲端排程自動執行 `.github/workflows/daily-publish.yml`。
-   - 自動更新 `feed.xml`（RSS 2.0 訂閱源）與 `sitemap.xml`（搜尋引擎索引），並部署至 GitHub Pages。
+   - 自動更新 `feed.xml`（RSS 2.0 訂閱源）與 `sitemap.xml`（搜尋引擎索引），並部署到 Cloudflare（https://finance.daoissimple.com/）。
 
 ---
 
@@ -67,3 +67,4 @@
 - **部署包瘦身**：有 WebP 的封面不再打包原始 jpg（部署包約 15MB）。
 - **目錄**：預設每次顯示 12 講（「全部」由新到舊、各卷由小到大），可「顯示更多」；有搜尋框（標題或講次數字）；會記住使用者上次主動讀的講次並顯示「繼續閱讀」。
 - **每講獨立靜態頁**：部署時 `tools/build_pages.js` 為每個已解鎖講次產生 `a/NNN/index.html`（正文預先渲染、各自的標題／描述／分享圖／結構化資料與 canonical），並預先渲染首頁的最新一講、產生 `404.html`。網址格式 `…/a/009/`；舊的 `#/009`、`#article-9` 連結會自動導向。`sitemap.xml` 與 RSS 都改用這些網址。本機直接開 `index.html` 仍走 `#/NNN`，不需要任何額外步驟。建置順序：`schedule.py --write` → `update_feed.js` → `build_public.py` → `build_pages.js`。
+- **網址與部署**：正式網址是 `https://finance.daoissimple.com/`（2026-12 從 GitHub Pages 搬來）。設定在 `wrangler.jsonc`，需要 GitHub Secret `CLOUDFLARE_API_TOKEN`。舊網址 `alexchiachi.github.io/dao-finance-108/…` 的轉址頁在公開倉庫 `alexchiachi.github.io`。部署前 `tools/check_public.py` 會確認沒有未解鎖的講次。
